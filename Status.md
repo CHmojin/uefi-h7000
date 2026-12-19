@@ -5589,12 +5589,12 @@
 <details>
 <summary><b><strong>Xiaomi Devices</strong></b></summary>
 
-## Xiaomi BBK S5 / Note 5 AI
+## BBK S5 (h7000)
 
 **State:** Active <br>
 **Codename:** h7000
 
-**Contributors:** [N1709](https://github.com/N1709)
+**Contributors:** [CHmojin](https://github.com/CHmojin)
 
 ### UEFI Status
 

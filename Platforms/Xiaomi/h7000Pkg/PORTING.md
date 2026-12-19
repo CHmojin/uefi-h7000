@@ -1,6 +1,6 @@
 # h7000 platform port
 
-`h7000Pkg` is the Xiaomi BBK S5 (h7000, SDM660) platform for the
+`h7000Pkg` is the BBK S5 (h7000, SDM660) platform for the
 UniXNU firmware tree. It is derived from `UniXNU/uefi-sheng` at
 `66421cb7bb5694843aec8de1ca3d1de4c20cca38` and keeps the sheng UniXNU module
 integration.
@@ -13,12 +13,12 @@ The tree already contained two SDM660/SDM660 platforms:
 | --- | --- | --- | --- | --- | --- |
 | `lavenderPkg` | SDM660 | `0x9FC00000 + 0x300000` | `0x9FF90000` | 1080x2340 | matches h7000 |
 | `nitrogenPkg` | SDM660 | `0x9FC00000 + 0x300000` | `0x9FF90000` | 1080x2160 | matches h7000 byte for byte |
-| `h7000Pkg` | SDM660 | `0x9FC00000 + 0x300000` | `0x9FF90000` | 1080x2160 | same as nitrogen |
+| `h7000Pkg` | SDM660 | `0x9FC00000 + 0x300000` | `0x9FF90000` | 1600x2176 | h7000 panel nt35597 |
 
 `nitrogenPkg` (Mi Max 3, SDM660) is used as the structural base for the DSC,
 FDF, `MemoryMapLib` and `ConfigurationMapLib`. Its memory map is identical to
 `lavenderPkg` apart from whitespace, and it is the same SoC family and the same
-1080x2160 panel resolution as h7000. The h7000 identity, DTB, PCDs and
+1600x2176 panel resolution as h7000. The h7000 identity, DTB, PCDs and
 UniXNU integration are board-specific.
 
 ## Display
@@ -26,8 +26,8 @@ UniXNU integration are board-specific.
 h7000 needs no vendor display driver for the first milestone. ABL initializes
 the DSI panel and leaves a contiguous framebuffer at `0x9D400000`
 (`0x02400000` bytes). `SiliciumPkg/Drivers/SimpleFbDxe` publishes a GOP over
-that buffer using `PcdFrameBufferWidth = 1080`,
-`PcdFrameBufferHeight = 2160` and `PcdFrameBufferColorDepth = 32`. This is the
+that buffer using `PcdFrameBufferWidth = 1600`,
+`PcdFrameBufferHeight = 2176` and `PcdFrameBufferColorDepth = 32`. This is the
 same approach the previous h7000 XNU work and the independent
 `h7000-pve-uefi` port use.
 
@@ -77,7 +77,7 @@ It adds the `device_type = "memory"` ranges to the GCD, subtracts
 non-existent. It adds at most 1 GiB below 4 GiB, which is enough for the
 payload and leaves the high bank at `0x100000000` alone.
 
-The firmware DTB is `Resources/DTBs/h7000.dtb` (2788 bytes). It declares the
+The firmware DTB is `Resources/DTBs/h7000.dtb` (2852 bytes, the h7000 DTB built from the device repository). It declares the
 low 2 GiB bank at `0x80000000` and the splash reservation
 `0x9D400000 + 0x02400000`. It is compiled from `h7000.dts` +
 `sdm660.dtsi`, which are copies of the device repository sources and must stay
