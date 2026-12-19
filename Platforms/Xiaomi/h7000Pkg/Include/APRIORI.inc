@@ -27,9 +27,9 @@ APRIORI DXE {
   INF EmbeddedPkg/RealTimeClockRuntimeDxe/RealTimeClockRuntimeDxe.inf
 
   #
-  # whyred DRAM from the firmware FDT, before any driver allocates from it.
+  # h7000 DRAM from the firmware FDT, before any driver allocates from it.
   #
-  INF whyredPkg/Drivers/WhyredBootMemoryDxe/WhyredBootMemoryDxe.inf
+  INF h7000Pkg/Drivers/H7000BootMemoryDxe/H7000BootMemoryDxe.inf
 
   #
   # UniXNU payload and XNU handoff

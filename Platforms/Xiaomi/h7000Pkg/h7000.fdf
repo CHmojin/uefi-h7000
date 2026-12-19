@@ -70,7 +70,7 @@ READ_LOCK_STATUS   = TRUE
   INF MdeModulePkg/Universal/SmbiosDxe/SmbiosDxe.inf
   INF SiliciumPkg/Drivers/SmBiosTableDxe/SmBiosTableDxe.inf
 
-  # ACPI core. whyred has no platform ACPI table yet; AcpiPlatformDxe simply
+  # ACPI core. h7000 has no platform ACPI table yet; AcpiPlatformDxe simply
   # installs nothing. BootGraphicsResourceTableDxe from Extra.fdf.inc needs
   # the AcpiTable protocol.
   INF MdeModulePkg/Universal/Acpi/AcpiTableDxe/AcpiTableDxe.inf

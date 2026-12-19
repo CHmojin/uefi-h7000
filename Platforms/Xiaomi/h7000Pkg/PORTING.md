@@ -1,37 +1,37 @@
-# whyred platform port
+# h7000 platform port
 
-`whyredPkg` is the Xiaomi Redmi Note 5 (whyred, SDM636) platform for the
+`h7000Pkg` is the Xiaomi BBK S5 (h7000, SDM660) platform for the
 UniXNU firmware tree. It is derived from `UniXNU/uefi-sheng` at
 `66421cb7bb5694843aec8de1ca3d1de4c20cca38` and keeps the sheng UniXNU module
 integration.
 
 ## Base choice
 
-The tree already contained two SDM660/SDM636 platforms:
+The tree already contained two SDM660/SDM660 platforms:
 
 | Package | SoC | FD base/size | Stack | Framebuffer | Memory map |
 | --- | --- | --- | --- | --- | --- |
-| `lavenderPkg` | SDM660 | `0x9FC00000 + 0x300000` | `0x9FF90000` | 1080x2340 | matches whyred |
-| `nitrogenPkg` | SDM636 | `0x9FC00000 + 0x300000` | `0x9FF90000` | 1080x2160 | matches whyred byte for byte |
-| `whyredPkg` | SDM636 | `0x9FC00000 + 0x300000` | `0x9FF90000` | 1080x2160 | same as nitrogen |
+| `lavenderPkg` | SDM660 | `0x9FC00000 + 0x300000` | `0x9FF90000` | 1080x2340 | matches h7000 |
+| `nitrogenPkg` | SDM660 | `0x9FC00000 + 0x300000` | `0x9FF90000` | 1080x2160 | matches h7000 byte for byte |
+| `h7000Pkg` | SDM660 | `0x9FC00000 + 0x300000` | `0x9FF90000` | 1080x2160 | same as nitrogen |
 
-`nitrogenPkg` (Mi Max 3, SDM636) is used as the structural base for the DSC,
+`nitrogenPkg` (Mi Max 3, SDM660) is used as the structural base for the DSC,
 FDF, `MemoryMapLib` and `ConfigurationMapLib`. Its memory map is identical to
 `lavenderPkg` apart from whitespace, and it is the same SoC family and the same
-1080x2160 panel resolution as whyred. The whyred identity, DTB, PCDs and
+1080x2160 panel resolution as h7000. The h7000 identity, DTB, PCDs and
 UniXNU integration are board-specific.
 
 ## Display
 
-whyred needs no vendor display driver for the first milestone. ABL initializes
+h7000 needs no vendor display driver for the first milestone. ABL initializes
 the DSI panel and leaves a contiguous framebuffer at `0x9D400000`
 (`0x02400000` bytes). `SiliciumPkg/Drivers/SimpleFbDxe` publishes a GOP over
 that buffer using `PcdFrameBufferWidth = 1080`,
 `PcdFrameBufferHeight = 2160` and `PcdFrameBufferColorDepth = 32`. This is the
-same approach the previous whyred XNU work and the independent
-`whyred-pve-uefi` port use.
+same approach the previous h7000 XNU work and the independent
+`h7000-pve-uefi` port use.
 
-The stock whyred `DisplayDxe`, its panel XML and the I2C/TLMM/PMIC DXEs it needs
+The stock h7000 `DisplayDxe`, its panel XML and the I2C/TLMM/PMIC DXEs it needs
 are not extracted yet. Do not point `USE_CUSTOM_DISPLAY_DRIVER` at another
 board's `Binaries/` directory: the panel init sequence and PMIC rails differ.
 
@@ -50,12 +50,12 @@ This build is vendor-free by design:
 UniXNU does not need firmware block IO to boot: the payload volume and initrd
 are loaded from the boot image and published by `UniXNURamDiskDxe`, DiskIo,
 PartitionDxe and Fat. The XNU storage driver is a separate component. Vendor
-DXEs can be added later, after a whyred firmware package is staged and its
+DXEs can be added later, after a h7000 firmware package is staged and its
 panel/PMIC wiring is checked.
 
 ## Memory
 
-`MemoryMapLib.c` reserves the regions whyred's bootloader and the previous XNU
+`MemoryMapLib.c` reserves the regions h7000's bootloader and the previous XNU
 work used:
 
 | Region | Base | Size |
@@ -71,15 +71,15 @@ work used:
 | MMU PageTables | `0x9FF8D000` | `0x00003000` |
 | UEFI Stack | `0x9FF90000` | `0x00040000` |
 
-`WhyredBootMemoryDxe` reads the firmware FDT that the boot shim passes in `x0`.
+`H7000BootMemoryDxe` reads the firmware FDT that the boot shim passes in `x0`.
 It adds the `device_type = "memory"` ranges to the GCD, subtracts
 `/reserved-memory`, and only touches ranges the GCD still reports as
 non-existent. It adds at most 1 GiB below 4 GiB, which is enough for the
 payload and leaves the high bank at `0x100000000` alone.
 
-The firmware DTB is `Resources/DTBs/whyred.dtb` (2788 bytes). It declares the
+The firmware DTB is `Resources/DTBs/h7000.dtb` (2788 bytes). It declares the
 low 2 GiB bank at `0x80000000` and the splash reservation
-`0x9D400000 + 0x02400000`. It is compiled from `whyred.dts` +
+`0x9D400000 + 0x02400000`. It is compiled from `h7000.dts` +
 `sdm660.dtsi`, which are copies of the device repository sources and must stay
 identical.
 
@@ -100,40 +100,40 @@ The UniXNU block from `shengPkg` is kept:
 
 ```sh
 ./setup_env.sh -p apt        # or install the same tools another way
-./build_uefi.py -d whyred -r RELEASE
+./build_uefi.py -d h7000 -r RELEASE
 ```
 
 Output:
 
 ```text
-Build/whyredPkg/RELEASE_CLANGPDB/FV/SILICIUM_UEFI.fd
-Mu-whyred.img
+Build/h7000Pkg/RELEASE_CLANGPDB/FV/SILICIUM_UEFI.fd
+Mu-h7000.img
 ```
 
-`Resources/Configs/whyred.toml` fixes the FD at `0x9FC00000 + 0x300000` and
-appends the whyred DTB. The image must be booted with
+`Resources/Configs/h7000.toml` fixes the FD at `0x9FC00000 + 0x300000` and
+appends the h7000 DTB. The image must be booted with
 
 ```sh
-fastboot boot Mu-whyred.img
+fastboot boot Mu-h7000.img
 ```
 
 Never flash boot, modem, persist or recovery, and never format `userdata`.
 
 ## Verification order
 
-1. FD base/size match `Resources/Configs/whyred.toml`, `MemoryMapLib.c` and
+1. FD base/size match `Resources/Configs/h7000.toml`, `MemoryMapLib.c` and
    the UniXNU device repository `board.toml`.
 2. Serial console on BLSP1 UART2 at `0x0C170000`, 115200 8n1, prints the
    SEC/PEI/DXE log.
-3. `WHYREDMEM: added ... bytes of system memory` appears.
+3. `H7000MEM: added ... bytes of system memory` appears.
 4. `SimpleFbDxe` publishes a GOP and the UniXNU menu is visible.
 5. `UNIXNURAMDISK: initrd block device` appears.
 6. `DarwinBoot` starts XNU and the ADT matches `board.toml`.
 
 ## Still missing
 
-- stock whyred `DisplayDxe`, panel XML, I2C/TLMM/PMIC DXEs;
-- stock whyred `SecParti.cfg`, charger config and battery provision;
-- a platform ACPI table (`whyred/AcpiTables.inf`);
+- stock h7000 `DisplayDxe`, panel XML, I2C/TLMM/PMIC DXEs;
+- stock h7000 `SecParti.cfg`, charger config and battery provision;
+- a platform ACPI table (`h7000/AcpiTables.inf`);
 - eMMC/SD, USB host and charger drivers;
 - on-device verification of the first FD.

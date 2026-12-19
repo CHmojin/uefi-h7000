@@ -1,4 +1,4 @@
-##
+﻿##
 #  Copyright (c) 2011 - 2022, ARM Limited. All rights reserved.
 #  Copyright (c) 2014, Linaro Limited. All rights reserved.
 #  Copyright (c) 2015 - 2020, Intel Corporation. All rights reserved.
@@ -14,21 +14,21 @@
 #
 ################################################################################
 [Defines]
-  PLATFORM_NAME                  = whyred
+  PLATFORM_NAME                  = h7000
   PLATFORM_GUID                  = DCA174E0-A9FD-4258-A8E0-C2C4E9D816FD
   PLATFORM_VERSION               = 0.1
   DSC_SPECIFICATION              = 0x00010005
-  OUTPUT_DIRECTORY               = Build/whyredPkg
+  OUTPUT_DIRECTORY               = Build/h7000Pkg
   SUPPORTED_ARCHITECTURES        = AARCH64
   BUILD_TARGETS                  = RELEASE|DEBUG
   SKUID_IDENTIFIER               = DEFAULT
-  FLASH_DEFINITION               = whyredPkg/whyred.fdf
+  FLASH_DEFINITION               = h7000Pkg/h7000.fdf
 
   #
   # 0 = SimpleFbDxe publishes a GOP over the framebuffer ABL has already
-  #     initialized at 0x9D400000. This is the whyred default: the panel is
+  #     initialized at 0x9D400000. This is the h7000 default: the panel is
   #     initialized before UEFI starts and does not need a vendor DXE.
-  # 1 = load the stock DisplayDxe chain. There is no whyred vendor binary yet;
+  # 1 = load the stock DisplayDxe chain. There is no h7000 vendor binary yet;
   #     see PORTING.md before switching this on.
   #
   USE_CUSTOM_DISPLAY_DRIVER      = 0
@@ -39,7 +39,7 @@
   #
   # DDR Memory
   #
-  # whyred low bank: 0x80000000 + 2 GiB on 3/4/6 GB variants. The high bank
+  # h7000 low bank: 0x80000000 + 2 GiB; the unit is 4 GB with the high bank
   # starts at 0x100000000 and is not mapped by this firmware.
   #
   gArmTokenSpaceGuid.PcdSystemMemoryBase|0x80000000
@@ -53,21 +53,21 @@
   #
   # SMBIOS
   #
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemManufacturer|"Xiaomi"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemModel|"Redmi Note 5"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailModel|"whyred"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailSku|"Redmi_Note_5_whyred"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemBoardModel|"Redmi Note 5"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemManufacturer|"EEBBK"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemModel|"S5"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailModel|"S5"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailSku|"S5_h7000"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemBoardModel|"S5"
 
   #
   # Simple Frame Buffer
   #
-  # 1080x2160 from the vendor DSI panel entries. WhyredFbDxe/SimpleFbDxe
+  # 1600x2176 from the h7000 dtb panel node (nt35597 split DSI: 800x2176 per link; the board dsc uses 1600x2176).
   # assumes the ABL scan-out stride is width * 4 bytes (4320), the same
-  # assumption the previous whyred work verified.
+  # assumption the previous h7000 work verified.
   #
-  gSiliciumPkgTokenSpaceGuid.PcdFrameBufferWidth|1080
-  gSiliciumPkgTokenSpaceGuid.PcdFrameBufferHeight|2160
+  gSiliciumPkgTokenSpaceGuid.PcdFrameBufferWidth|1600
+  gSiliciumPkgTokenSpaceGuid.PcdFrameBufferHeight|2176
   gSiliciumPkgTokenSpaceGuid.PcdFrameBufferColorDepth|32
 
   #
@@ -77,8 +77,8 @@
 
   #
   # This build has no stock vendor DXE stack. PlatformPeim must not scan the
-  # leftover XBL FD window or install the stock scheduler protocol; whyred
-  # memory is described by the FDT through WhyredBootMemoryDxe instead.
+  # leftover XBL FD window or install the stock scheduler protocol; h7000
+  # memory is described by the FDT through H7000BootMemoryDxe instead.
   #
   gQcomPkgTokenSpaceGuid.PcdBuildXblHobs|FALSE
 
@@ -86,12 +86,12 @@
   #
   # Memory Libraries
   #
-  MemoryMapLib|whyredPkg/Library/MemoryMapLib/MemoryMapLib.inf
+  MemoryMapLib|h7000Pkg/Library/MemoryMapLib/MemoryMapLib.inf
 
   #
   # QCOM Libraries
   #
-  ConfigurationMapLib|whyredPkg/Library/ConfigurationMapLib/ConfigurationMapLib.inf
+  ConfigurationMapLib|h7000Pkg/Library/ConfigurationMapLib/ConfigurationMapLib.inf
 
   #
   # UniXNU Libraries
@@ -101,9 +101,9 @@
 
 [Components]
   #
-  # Whyred platform glue
+  # H7000 platform glue
   #
-  whyredPkg/Drivers/WhyredBootMemoryDxe/WhyredBootMemoryDxe.inf
+  h7000Pkg/Drivers/H7000BootMemoryDxe/H7000BootMemoryDxe.inf
 
   #
   # UniXNU application and payload handoff

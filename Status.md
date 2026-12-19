@@ -5589,10 +5589,10 @@
 <details>
 <summary><b><strong>Xiaomi Devices</strong></b></summary>
 
-## Xiaomi Redmi Note 5 / Note 5 AI
+## Xiaomi BBK S5 / Note 5 AI
 
 **State:** Active <br>
-**Codename:** whyred
+**Codename:** h7000
 
 **Contributors:** [N1709](https://github.com/N1709)
 
@@ -5600,9 +5600,9 @@
 
 First image is vendor-free: GOP over the ABL framebuffer, FDT memory expansion,
 UniXNU payload and DarwinBoot. The DEBUG build produces a 0x300000-byte
-`SILICIUM_UEFI.fd`; hardware boot is not tested yet. No stock whyred display,
+`SILICIUM_UEFI.fd`; hardware boot is not tested yet. No stock h7000 display,
 storage, USB or PMIC driver is loaded yet. See
-`Platforms/Xiaomi/whyredPkg/PORTING.md`.
+`Platforms/Xiaomi/h7000Pkg/PORTING.md`.
 
 | Feature            | Description                    | State |
 |:-------------------|:-------------------------------|:-----:|

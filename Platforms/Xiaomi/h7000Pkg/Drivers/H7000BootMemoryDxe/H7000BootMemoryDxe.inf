@@ -1,13 +1,13 @@
 [Defines]
   INF_VERSION                    = 0x0001001B
-  BASE_NAME                      = WhyredBootMemoryDxe
+  BASE_NAME                      = H7000BootMemoryDxe
   FILE_GUID                      = B1A7C2D4-5E6F-4A83-9C10-7D2E4F6A8B91
   MODULE_TYPE                    = DXE_DRIVER
   VERSION_STRING                 = 1.0
-  ENTRY_POINT                    = WhyredBootMemoryDxeEntry
+  ENTRY_POINT                    = H7000BootMemoryDxeEntry
 
 [Sources]
-  WhyredBootMemoryDxe.c
+  H7000BootMemoryDxe.c
 
 [Packages]
   MdePkg/MdePkg.dec

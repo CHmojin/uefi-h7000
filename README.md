@@ -1,44 +1,44 @@
-# uefi-whyred
+# uefi-h7000
 
-UEFI firmware for the Xiaomi Redmi Note 5 (whyred, Qualcomm SDM636), built on
+UEFI firmware for the Xiaomi BBK S5 (h7000, Qualcomm SDM660), built on
 Project Silicium / Project Mu and integrated with UniXNU.
 
 This repository is a fork of [UniXNU/uefi-sheng](https://github.com/UniXNU/uefi-sheng)
 at `66421cb7bb5694843aec8de1ca3d1de4c20cca38`. It keeps the sheng UniXNU,
 DarwinBoot, RamDisk and FAT integration and replaces the SM8550 platform with
-`Platforms/Xiaomi/whyredPkg`.
+`Platforms/Xiaomi/h7000Pkg`.
 
 - [Build instructions](Building.md)
-- [Platform details and limits](Platforms/Xiaomi/whyredPkg/PORTING.md)
+- [Platform details and limits](Platforms/Xiaomi/h7000Pkg/PORTING.md)
 - [Platform status](Status.md)
-- [Device repository](https://github.com/N1709/UniXNU-whyred)
+- [Device repository](https://github.com/N1709/UniXNU-h7000)
 - [Firmware integration](https://unixnu.com/porting/uefi-firmware)
 
 ## Current state
 
-The first whyred image is vendor-free:
+The first h7000 image is vendor-free:
 
 - `SimpleFbDxe` publishes a GOP over the framebuffer ABL already scans out at
   `0x9D400000` (1080x2160);
-- `WhyredBootMemoryDxe` adds the FDT memory ranges to the GCD;
+- `H7000BootMemoryDxe` adds the FDT memory ranges to the GCD;
 - `UniXNURamDiskDxe`, DiskIo, PartitionDxe and Fat publish the payload volume;
 - `DarwinBoot` is part of the firmware.
 
-There is no whyred vendor `DisplayDxe`, eMMC/USB/charger stack or ACPI table
-yet. See `Platforms/Xiaomi/whyredPkg/PORTING.md` for the exact gaps.
+There is no h7000 vendor `DisplayDxe`, eMMC/USB/charger stack or ACPI table
+yet. See `Platforms/Xiaomi/h7000Pkg/PORTING.md` for the exact gaps.
 
 ## Build
 
 ```sh
 ./setup_env.sh -p apt
-./build_uefi.py -d whyred -r RELEASE
+./build_uefi.py -d h7000 -r RELEASE
 ```
 
-The output is `Build/whyredPkg/RELEASE_CLANGPDB/FV/SILICIUM_UEFI.fd` and the
-Android boot image `Mu-whyred.img`. Boot it with:
+The output is `Build/h7000Pkg/RELEASE_CLANGPDB/FV/SILICIUM_UEFI.fd` and the
+Android boot image `Mu-h7000.img`. Boot it with:
 
 ```sh
-fastboot boot Mu-whyred.img
+fastboot boot Mu-h7000.img
 ```
 
 Never flash boot, modem, persist or recovery, and never format `userdata`.

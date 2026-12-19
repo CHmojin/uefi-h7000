@@ -21,10 +21,10 @@
   INF MdeModulePkg/Universal/DevicePathDxe/DevicePathDxe.inf
 
   #
-  # whyred memory: add the DRAM the FDT describes to the GCD, minus the DT
+  # h7000 memory: add the DRAM the FDT describes to the GCD, minus the DT
   # reserved-memory nodes and the regions MemoryMapLib already owns.
   #
-  INF whyredPkg/Drivers/WhyredBootMemoryDxe/WhyredBootMemoryDxe.inf
+  INF h7000Pkg/Drivers/H7000BootMemoryDxe/H7000BootMemoryDxe.inf
 
   #
   # UniXNU payload and XNU handoff. DarwinBoot is part of the firmware: a
@@ -52,12 +52,12 @@
   INF MdeModulePkg/Universal/BdsDxe/BdsDxe.inf
 
   #
-  # SMBIOS identity is in whyred.fdf: listing it here as well puts the same
+  # SMBIOS identity is in h7000.fdf: listing it here as well puts the same
   # FILE_GUID in the FV twice and GenFv rejects the image.
   #
 
   #
   # Display: GOP over the framebuffer ABL already initialized. There is no
-  # whyred vendor DisplayDxe yet, so the simple path is the only buildable one.
+  # h7000 vendor DisplayDxe yet, so the simple path is the only buildable one.
   #
   INF SiliciumPkg/Drivers/SimpleFbDxe/SimpleFbDxe.inf

@@ -1,7 +1,7 @@
 /** @file
   Add available DRAM from the firmware FDT to the GCD memory map.
 
-  Memory additions use whyred mapping limits and exclude reserved ranges.
+  Memory additions use h7000 mapping limits and exclude reserved ranges.
 **/
 
 #include <Uefi.h>
@@ -189,7 +189,7 @@ AddMemory (
     }
   }
 
-  DEBUG ((DEBUG_ERROR, "WHYREDMEM: DT has %u memory ranges and %u reserved ranges\n", (UINT32)BankCount, (UINT32)ReservedCount));
+  DEBUG ((DEBUG_ERROR, "H7000MEM: DT has %u memory ranges and %u reserved ranges\n", (UINT32)BankCount, (UINT32)ReservedCount));
   if (BankCount == 0) {
     return;
   }
@@ -259,16 +259,16 @@ AddMemory (
         }
       }
 
-      DEBUG ((DEBUG_ERROR, "WHYREDMEM: system memory 0x%lx-0x%lx %r\n", Base, End - 1, Status));
+      DEBUG ((DEBUG_ERROR, "H7000MEM: system memory 0x%lx-0x%lx %r\n", Base, End - 1, Status));
     }
   }
 
-  DEBUG ((DEBUG_ERROR, "WHYREDMEM: added 0x%lx bytes of system memory\n", Added));
+  DEBUG ((DEBUG_ERROR, "H7000MEM: added 0x%lx bytes of system memory\n", Added));
 }
 
 EFI_STATUS
 EFIAPI
-WhyredBootMemoryDxeEntry (
+H7000BootMemoryDxeEntry (
   IN EFI_HANDLE        ImageHandle,
   IN EFI_SYSTEM_TABLE  *SystemTable
   )
@@ -278,17 +278,17 @@ WhyredBootMemoryDxeEntry (
 
   Hob = GetFirstGuidHob (&gSiliciumEntryArgHobGuid);
   if (Hob == NULL) {
-    DEBUG ((DEBUG_ERROR, "WHYREDMEM: no entry argument HOB\n"));
+    DEBUG ((DEBUG_ERROR, "H7000MEM: no entry argument HOB\n"));
     return EFI_SUCCESS;
   }
 
   Dtb = *(UINT64 *)GET_GUID_HOB_DATA (Hob);
   if ((Dtb == 0) || ((Dtb & 3) != 0) || (FdtCheckHeader ((VOID *)(UINTN)Dtb) != 0)) {
-    DEBUG ((DEBUG_ERROR, "WHYREDMEM: x0 0x%lx is not a device tree\n", Dtb));
+    DEBUG ((DEBUG_ERROR, "H7000MEM: x0 0x%lx is not a device tree\n", Dtb));
     return EFI_SUCCESS;
   }
 
-  DEBUG ((DEBUG_ERROR, "WHYREDMEM: device tree at 0x%lx, %u bytes\n", Dtb, (UINT32)FdtTotalSize ((VOID *)(UINTN)Dtb)));
+  DEBUG ((DEBUG_ERROR, "H7000MEM: device tree at 0x%lx, %u bytes\n", Dtb, (UINT32)FdtTotalSize ((VOID *)(UINTN)Dtb)));
 
   AddMemory ((VOID *)(UINTN)Dtb);
   return EFI_SUCCESS;
